@@ -1,0 +1,13 @@
+const properties=[
+{name:'Casa Terra',location:'La Molina, Lima',type:'Casa',operation:'Venta',price:'US$ 485,000',rooms:4,area:320,image:'1600596542815-ffad4c1539a9',description:'Una residencia contemporánea con amplios espacios, jardín y luz natural.'},
+{name:'Residencia Olivar',location:'San Isidro, Lima',type:'Departamento',operation:'Venta',price:'US$ 289,000',rooms:3,area:145,image:'1600607687939-ce8a6c25118c',description:'Interiores cálidos y acabados de inspiración natural.'},
+{name:'Atelier del Mar',location:'Miraflores, Lima',type:'Departamento',operation:'Alquiler',price:'US$ 1,450 / mes',rooms:2,area:110,image:'1600210492486-724fe5c67fb0',description:'Un espacio luminoso de diseño contemporáneo.'}
+];
+const $=id=>document.getElementById(id);
+const image=p=>'https://images.unsplash.com/photo-'+p.image+'?auto=format&fit=crop&w=900&q=80';
+function render(){const list=properties.filter(p=>(!$('operation').value||p.operation===$('operation').value)&&(!$('type').value||p.type===$('type').value)&&p.location.toLowerCase().includes($('location').value.trim().toLowerCase()));$('count').textContent=list.length+' propiedades de ejemplo';$('properties').innerHTML=list.map(p=>'<article class="property"><img loading="lazy" src="'+image(p)+'" alt="Imagen ilustrativa de '+p.name+'"><div class="property-body"><span class="tag">'+p.operation.toUpperCase()+' · '+p.type.toUpperCase()+'</span><h3>'+p.name+'</h3><p>'+p.location+'</p><p>'+p.rooms+' dormitorios · '+p.area+' m²</p><p class="price">'+p.price+'</p><button data-index="'+properties.indexOf(p)+'">Ver propiedad ↗</button></div></article>').join('')||'<p>No encontramos propiedades con esos filtros.</p>';}
+$('filters').addEventListener('submit',e=>{e.preventDefault();render()});
+$('properties').addEventListener('click',e=>{const b=e.target.closest('[data-index]');if(!b)return;const p=properties[Number(b.dataset.index)];$('detail-content').innerHTML='<img src="'+image(p)+'" alt="Imagen ilustrativa"><h2>'+p.name+'</h2><p>'+p.description+'</p><p>'+p.location+' · '+p.rooms+' dormitorios · '+p.area+' m²</p><p class="price">'+p.price+'</p><button id="ask">Consultar propiedad</button>';$('detail').showModal();$('ask').onclick=()=>{$('detail').close();document.querySelector('[name=mensaje]').value='Me interesa '+p.name;location.hash='contacto';document.querySelector('[name=nombre]').focus()};});
+$('close').onclick=()=>$('detail').close();
+$('contact-form').addEventListener('submit',e=>{e.preventDefault();$('status').textContent='Consulta preparada correctamente. Esta demo no envía ni almacena datos.';});
+render();
